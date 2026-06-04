@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puppyclaw.com | Your World. Their Paws.</title>
+    <meta name="description" content="The ultimate platform for puppy lovers — AI productivity, global puppy news, social media, and wearable integrations. Built for working dog owners.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sand: #f5ede0;
+            --warm-white: #fdf9f4;
+            --ink: #1a1510;
+            --bark: #6b4c2a;
+            --amber: #d4832a;
+            --amber-soft: #e8a85a;
+            --sage: #7a9e7e;
+            --sage-light: #a8c5ac;
+            --cream: #ede0cc;
+            --rust: #c4512a;
+            --paw: #3d2b1a;
+            --fog: rgba(26,21,16,0.06);
+            --transition: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--warm-white);
+            color: var(--ink);
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.65;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--sand); }
+        ::-webkit-scrollbar-thumb { background: var(--amber); border-radius: 3px; }
+
+        /* ── NOISE TEXTURE OVERLAY ── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.5;
+            mix-blend-mode: multiply;
+        }
+
+        /* ── NAVIGATION ── */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.4rem 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            transition: background 0.4s, box-shadow 0.4s;
+        }
+        nav.scrolled {
+            background: rgba(253, 249, 244, 0.92);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 1px 0 rgba(107, 76, 42, 0.1);
+        }
+
+        .logo {
+            font-family: 'Fraunces', serif;
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--ink);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: -0.5px;
+        }
+        .logo-paw {
+            width: 28px;
+            height: 28px;
+            background: var(--amber);
+            border-radius: 50% 50% 50% 10%;
+            transform: rotate(-15deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        .logo span { color: var(--amber); }
+
+        .nav-links {
+            display: flex;
+            gap: 2.4rem;
+            align-items: center;
+        }
+        .nav-links a {
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 400;
+            opacity: 0.65;
+            transition: opacity 0.2s;
+            letter-spacing: 0.01em;
+        }
+        .nav-links a:hover { opacity: 1; }
+
+        .nav-cta {
+            background: var(--ink) !important;
+            color: var(--warm-white) !important;
+            padding: 0.55rem 1.4rem;
+            border-radius: 100px;
+            opacity: 1 !important;
+            font-weight: 500 !important;
+            font-size: 0.85rem !important;
+            transition: background 0.2s, transform 0.2s !important;
+        }
+        .nav-cta:hover { background: var(--amber) !important; transform: translateY(-1px); }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 8rem 6% 5rem;
+            gap: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+        }
+        .blob-1 { width: 600px; height: 600px; background: rgba(212,131,42,0.12); top: -100px; right: -100px; }
+        .blob-2 { width: 400px; height: 400px; background: rgba(122,158,126,0.1); bottom: -50px; left: 10%; }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--cream);
+            border: 1px solid rgba(107,76,42,0.15);
+            padding: 0.35rem 0.9rem;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-family: 'DM Mono', monospace;
+            color: var(--bark);
+            margin-bottom: 1.8rem;
+            letter-spacing: 0.03em;
+        }
+        .eyebrow-dot {
+            width: 6px; height: 6px;
+            background: var(--sage);
+            border-radius: 50%;
+            animation: blink 2s infinite;
+        }
+        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+        .hero h1 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(3rem, 5.5vw, 5.2rem);
+            line-height: 1.05;
+            font-weight: 900;
+            letter-spacing: -2px;
+            margin-bottom: 1.5rem;
+            color: var(--ink);
+        }
+        .hero h1 em {
+            font-style: italic;
+            color: var(--amber);
+        }
+
+        .hero-sub {
+            font-size: 1.1rem;
+            color: var(--ink);
+            opacity: 0.6;
+            max-width: 480px;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .btn-primary {
+            background: var(--ink);
+            color: var(--warm-white);
+            padding: 0.85rem 2rem;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: background 0.2s, transform 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary:hover { background: var(--amber); transform: translateY(-2px); }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--ink);
+            padding: 0.85rem 2rem;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border: 1.5px solid rgba(26,21,16,0.2);
+            transition: border-color 0.2s, color 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        .btn-ghost:hover { border-color: var(--amber); color: var(--amber); }
+
+        .hero-stats {
+            display: flex;
+            gap: 2.5rem;
+            margin-top: 3.5rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(107,76,42,0.12);
+        }
+        .stat-item { }
+        .stat-num {
+            font-family: 'Fraunces', serif;
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: var(--ink);
+            display: block;
+        }
+        .stat-label {
+            font-size: 0.75rem;
+            opacity: 0.5;
+            letter-spacing: 0.04em;
+            font-family: 'DM Mono', monospace;
+        }
+
+        /* Hero visual */
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-card-stack {
+            position: relative;
+            width: 380px;
+            height: 480px;
+        }
+
+        .hcard {
+            position: absolute;
+            background: white;
+            border-radius: 20px;
+            padding: 1.8rem;
+            box-shadow: 0 20px 60px rgba(26,21,16,0.1);
+            border: 1px solid rgba(107,76,42,0.08);
+            transition: transform 0.3s;
+        }
+        .hcard:nth-child(1) {
+            width: 320px;
+            top: 0; left: 30px;
+            transform: rotate(-3deg);
+            background: var(--sand);
+        }
+        .hcard:nth-child(2) {
+            width: 340px;
+            top: 100px; left: 10px;
+            transform: rotate(1.5deg);
+            z-index: 2;
+        }
+        .hcard:nth-child(3) {
+            width: 300px;
+            top: 220px; left: 50px;
+            transform: rotate(-1deg);
+            background: var(--cream);
+            z-index: 3;
+        }
+        .hero-card-stack:hover .hcard:nth-child(1) { transform: rotate(-6deg) translateX(-10px); }
+        .hero-card-stack:hover .hcard:nth-child(2) { transform: rotate(3deg) translateY(-10px); }
+        .hero-card-stack:hover .hcard:nth-child(3) { transform: rotate(-2deg) translateX(10px); }
+
+        .hcard-tag {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            background: var(--amber);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 0.7rem;
+            letter-spacing: 0.04em;
+        }
+        .hcard h4 {
+            font-family: 'Fraunces', serif;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+        .hcard p { font-size: 0.8rem; opacity: 0.6; }
+        .hcard-paw { font-size: 1.5rem; margin-bottom: 0.5rem; }
+
+        /* ── SECTION SHARED ── */
+        section {
+            padding: 7rem 6%;
+            position: relative;
+        }
+        .section-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--amber);
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .section-title {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2rem, 3.5vw, 3rem);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            color: var(--ink);
+            margin-bottom: 1.2rem;
+        }
+        .section-sub {
+            font-size: 1rem;
+            opacity: 0.55;
+            max-width: 540px;
+            line-height: 1.7;
+        }
+
+        /* ── FEATURES TILES ── */
+        .features { background: var(--ink); color: var(--warm-white); }
+        .features .section-label { color: var(--amber-soft); }
+        .features .section-title { color: var(--warm-white); }
+        .features .section-sub { color: rgba(253,249,244,0.55); }
+
+        .features-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 4rem;
+            gap: 2rem;
+        }
+
+        .tile-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5px;
+            background: rgba(255,255,255,0.06);
+            border: 1.5px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .tile {
+            background: #201a14;
+            padding: 2.5rem 2rem;
+            transition: background 0.3s, transform 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .tile::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(212,131,42,0.15), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .tile:hover { background: #2a221a; }
+        .tile:hover::after { opacity: 1; }
+
+        .tile.wide { grid-column: span 2; }
+        .tile.tall { grid-row: span 2; }
+
+        .tile-icon {
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
+            display: block;
+        }
+        .tile h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--warm-white);
+            margin-bottom: 0.6rem;
+        }
+        .tile p {
+            font-size: 0.85rem;
+            color: rgba(253,249,244,0.5);
+            line-height: 1.65;
+        }
+        .tile-badge {
+            display: inline-block;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.6rem;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-top: 1rem;
+            letter-spacing: 0.06em;
+        }
+        .badge-new { background: rgba(122,158,126,0.25); color: var(--sage-light); }
+        .badge-beta { background: rgba(212,131,42,0.2); color: var(--amber-soft); }
+        .badge-soon { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.3); }
+
+        /* ── BLOG PREVIEW ── */
+        .blog { background: var(--sand); }
+        .blog-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+        .blog-card {
+            background: var(--warm-white);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(107,76,42,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            color: var(--ink);
+            display: block;
+        }
+        .blog-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(107,76,42,0.12);
+        }
+        .blog-card-img {
+            aspect-ratio: 16/9;
+            background: var(--cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .blog-card-img.featured { aspect-ratio: 16/10; font-size: 5rem; }
+        .blog-img-grad {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(212,131,42,0.15), rgba(122,158,126,0.1));
+        }
+        .blog-card-body { padding: 1.4rem; }
+        .blog-cat {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.08em;
+            color: var(--amber);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        .blog-card h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+        .blog-card.featured h3 { font-size: 1.5rem; }
+        .blog-card p { font-size: 0.82rem; opacity: 0.55; }
+        .blog-meta {
+            margin-top: 1rem;
+            font-size: 0.75rem;
+            opacity: 0.4;
+            font-family: 'DM Mono', monospace;
+        }
+
+        /* ── PRODUCTIVITY CENTER ── */
+        .productivity { background: var(--warm-white); }
+        .prod-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            margin-top: 3.5rem;
+        }
+        .prod-visual {
+            background: var(--ink);
+            border-radius: 20px;
+            padding: 2rem;
+            min-height: 440px;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .prod-visual::before {
+            content: '';
+            position: absolute;
+            top: -100px; right: -100px;
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(212,131,42,0.2), transparent 70%);
+            pointer-events: none;
+        }
+        .prod-window-bar {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 0.5rem;
+        }
+        .pwd { width: 10px; height: 10px; border-radius: 50%; }
+        .pwd-r { background: #ff5f57; }
+        .pwd-y { background: #febc2e; }
+        .pwd-g { background: #28c840; }
+
+        .prod-msg {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 10px;
+            padding: 0.9rem 1.2rem;
+            font-size: 0.82rem;
+            color: rgba(253,249,244,0.7);
+            line-height: 1.5;
+            animation: fadeSlide 0.5s ease both;
+        }
+        .prod-msg.user-msg {
+            background: rgba(212,131,42,0.15);
+            border-color: rgba(212,131,42,0.2);
+            color: var(--amber-soft);
+            align-self: flex-end;
+            max-width: 85%;
+        }
+        .prod-msg.ai-msg { max-width: 90%; }
+        @keyframes fadeSlide { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+        .prod-tag {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.6rem;
+            color: rgba(255,255,255,0.25);
+            margin-bottom: 0.3rem;
+        }
+
+        .prod-features { display: flex; flex-direction: column; gap: 1.5rem; }
+        .prod-feature {
+            display: flex;
+            gap: 1.2rem;
+            align-items: flex-start;
+            padding: 1.3rem;
+            border-radius: 12px;
+            transition: background 0.2s;
+            cursor: default;
+        }
+        .prod-feature:hover { background: var(--sand); }
+        .prod-icon {
+            width: 44px; height: 44px;
+            background: var(--cream);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .prod-feature h4 {
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+        }
+        .prod-feature p { font-size: 0.83rem; opacity: 0.55; }
+
+        /* ── WEARABLES ── */
+        .wearables { background: var(--cream); }
+        .wear-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            margin-top: 3.5rem;
+        }
+        .wear-visual {
+            position: relative;
+        }
+        .glasses-card {
+            background: var(--ink);
+            border-radius: 24px;
+            padding: 2.5rem;
+            color: var(--warm-white);
+            position: relative;
+            overflow: hidden;
+        }
+        .glasses-card::before {
+            content: '👓';
+            position: absolute;
+            font-size: 8rem;
+            right: -20px;
+            bottom: -20px;
+            opacity: 0.07;
+        }
+        .glasses-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+        }
+        .glasses-badge {
+            background: var(--amber);
+            color: white;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.6rem;
+            padding: 4px 10px;
+            border-radius: 4px;
+            letter-spacing: 0.06em;
+        }
+        .glasses-title {
+            font-family: 'Fraunces', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+        .glasses-desc { font-size: 0.85rem; opacity: 0.6; margin-bottom: 1.5rem; }
+        .glasses-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+        .flow-step {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.72rem;
+            color: rgba(253,249,244,0.5);
+        }
+        .flow-step-num {
+            width: 20px; height: 20px;
+            background: rgba(212,131,42,0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            color: var(--amber-soft);
+            flex-shrink: 0;
+        }
+        .flow-arrow { color: rgba(212,131,42,0.4); margin: 0 4px; }
+
+        .wear-features { display: flex; flex-direction: column; gap: 1.5rem; }
+        .wear-feature-item {
+            padding: 1.5rem;
+            background: white;
+            border-radius: 14px;
+            border: 1px solid rgba(107,76,42,0.08);
+        }
+        .wear-feature-item h4 {
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+        .wear-feature-item p { font-size: 0.83rem; opacity: 0.55; }
+
+        /* ── MEDIA CENTER ── */
+        .media { background: var(--ink); color: var(--warm-white); }
+        .media .section-label { color: var(--sage-light); }
+        .media .section-title { color: var(--warm-white); }
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+        .media-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            padding: 1.8rem;
+            transition: background 0.3s, transform 0.3s;
+            cursor: pointer;
+        }
+        .media-card:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateY(-4px);
+        }
+        .media-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+        .media-card h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--warm-white);
+        }
+        .media-card p { font-size: 0.8rem; color: rgba(253,249,244,0.4); }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--paw);
+            color: var(--warm-white);
+            padding: 5rem 6% 2.5rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+        .footer-brand .logo { color: var(--warm-white); margin-bottom: 1rem; }
+        .footer-brand p { font-size: 0.85rem; color: rgba(253,249,244,0.4); line-height: 1.7; }
+        .footer-col h5 {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--amber-soft);
+            margin-bottom: 1.2rem;
+        }
+        .footer-col a {
+            display: block;
+            color: rgba(253,249,244,0.4);
+            text-decoration: none;
+            font-size: 0.85rem;
+            margin-bottom: 0.7rem;
+            transition: color 0.2s;
+        }
+        .footer-col a:hover { color: var(--warm-white); }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.06);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.7rem;
+            color: rgba(253,249,244,0.25);
+        }
+
+        /* ── ANIMATIONS ── */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s var(--transition), transform 0.7s var(--transition);
+        }
+        .fade-up.visible { opacity: 1; transform: none; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 1024px) {
+            .hero { grid-template-columns: 1fr; }
+            .hero-visual { display: none; }
+            .tile-grid { grid-template-columns: 1fr 1fr; }
+            .tile.wide { grid-column: span 2; }
+            .blog-grid { grid-template-columns: 1fr 1fr; }
+            .prod-grid, .wear-grid { grid-template-columns: 1fr; }
+            .media-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 600px) {
+            .tile-grid, .blog-grid, .media-grid { grid-template-columns: 1fr; }
+            .tile.wide { grid-column: span 1; }
+            .nav-links { display: none; }
+            .hero { padding: 6rem 5% 4rem; }
+            section { padding: 4.5rem 5%; }
+        }
+    </style>
+</head>
+<body>
+
+<nav id="main-nav">
+    <a href="/" class="logo">
+        <div class="logo-paw">🐾</div>
+        Puppy<span>claw</span>
+    </a>
+    <div class="nav-links">
+        <a href="blog.html">Blog</a>
+        <a href="productivity.html">Productivity</a>
+        <a href="media.html">Media</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="docs.html">Docs</a>
+        <a href="pricing.html" class="nav-cta">Get Started →</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-bg-blob blob-1"></div>
+    <div class="hero-bg-blob blob-2"></div>
+    <div class="hero-content">
+        <div class="hero-eyebrow">
+            <div class="eyebrow-dot"></div>
+            Now live — Puppyclaw Beta 1.0
+        </div>
+        <h1>Your World.<br><em>Their Paws.</em></h1>
+        <p class="hero-sub">The platform built for working dog owners who refuse to choose between career and their best friend. AI productivity, global puppy news, and community — all in one place.</p>
+        <div class="hero-actions">
+            <a href="pricing.html" class="btn-primary">Start Free →</a>
+            <a href="blog.html" class="btn-ghost">🐶 Read the Blog</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <span class="stat-num">47K+</span>
+                <span class="stat-label">Puppy Owners</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num">2.1M</span>
+                <span class="stat-label">Posts Shared</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num">190+</span>
+                <span class="stat-label">Countries</span>
+            </div>
+        </div>
+    </div>
+    <div class="hero-visual">
+        <div class="hero-card-stack">
+            <div class="hcard">
+                <div class="hcard-paw">🗓️</div>
+                <div class="hcard-tag">VET APPOINTMENT</div>
+                <h4>Luna's Checkup</h4>
+                <p>Tomorrow 2:30pm · Dr. Patel · Reminder set</p>
+            </div>
+            <div class="hcard">
+                <div class="hcard-paw">📰</div>
+                <div class="hcard-tag">TRENDING NOW</div>
+                <h4>Golden Retriever wins World Agility 2026</h4>
+                <p>Tokyo, Japan · 14 min read · 3.2K shares</p>
+            </div>
+            <div class="hcard">
+                <div class="hcard-paw">✉️</div>
+                <div class="hcard-tag">AI DRAFTED</div>
+                <h4>Email to landlord re: pet policy</h4>
+                <p>Professional tone · Ready to send</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES TILES -->
+<section class="features">
+    <div class="features-header fade-up">
+        <div>
+            <span class="section-label">// Everything You Need</span>
+            <h2 class="section-title">One Platform.<br>Infinite Tail Wags.</h2>
+        </div>
+        <p class="section-sub">Every feature is designed with the puppy-owner lifestyle at its core — because your dog isn't a side note, they're the whole story.</p>
+    </div>
+    <div class="tile-grid fade-up">
+        <div class="tile wide">
+            <span class="tile-icon">🧠</span>
+            <h3>Gemma Productivity Hub</h3>
+            <p>On-device AI powered by Gemma 4 — schedule vet appointments, draft emails, plan your week, and manage tasks without sending your data to the cloud.</p>
+            <span class="tile-badge badge-new">ON-DEVICE · PRIVATE</span>
+        </div>
+        <div class="tile">
+            <span class="tile-icon">📰</span>
+            <h3>Global Puppy Blog</h3>
+            <p>Curated news, breed spotlights, and viral moments from every corner of the world.</p>
+            <span class="tile-badge badge-new">LIVE</span>
+        </div>
+        <div class="tile">
+            <span class="tile-icon">👓</span>
+            <h3>Ray-Ban Wearables</h3>
+            <p>Record your walks, auto-caption moments, and beam video-to-text straight into Gemma's memory.</p>
+            <span class="tile-badge badge-beta">BETA</span>
+        </div>
+        <div class="tile">
+            <span class="tile-icon">🗓️</span>
+            <h3>Smart Calendar</h3>
+            <p>Vet visits, grooming, training sessions — synced with your schedule and AI-suggested around your life.</p>
+            <span class="tile-badge badge-new">GEMMA POWERED</span>
+        </div>
+        <div class="tile wide">
+            <span class="tile-icon">🐾</span>
+            <h3>Media & Social Center</h3>
+            <p>Share reels, connect with your puppy community, follow friends and their dogs — a social feed that's actually about things you love.</p>
+            <span class="tile-badge badge-beta">OPEN BETA</span>
+        </div>
+        <div class="tile">
+            <span class="tile-icon">✉️</span>
+            <h3>Email Automation</h3>
+            <p>Draft professional emails in seconds — pet policy requests, vet follow-ups, and more.</p>
+            <span class="tile-badge badge-new">AI ASSIST</span>
+        </div>
+        <div class="tile">
+            <span class="tile-icon">📱</span>
+            <h3>Android App</h3>
+            <p>Full wearables integration, offline Gemma, push alerts, and Cloudflare-fast performance.</p>
+            <span class="tile-badge badge-soon">COMING SOON</span>
+        </div>
+    </div>
+</section>
+
+<!-- BLOG PREVIEW -->
+<section class="blog fade-up">
+    <span class="section-label">// Global Puppy News</span>
+    <h2 class="section-title">What's Happening<br>in the Pack.</h2>
+    <div class="blog-grid">
+        <a href="blog.html" class="blog-card featured fade-up">
+            <div class="blog-card-img featured">
+                🐕<div class="blog-img-grad"></div>
+            </div>
+            <div class="blog-card-body">
+                <span class="blog-cat">Feature · Worldwide</span>
+                <h3>The Rise of Micro-Breed Culture: How Small Dogs Are Taking Over Global Cities</h3>
+                <p>From Tokyo apartments to Brooklyn lofts, the data tells a surprising story about shifting dog ownership trends post-2024...</p>
+                <div class="blog-meta">Jun 01, 2026 · 8 min read · 🐾 Trending</div>
+            </div>
+        </a>
+        <a href="blog.html" class="blog-card fade-up">
+            <div class="blog-card-img">🐩<div class="blog-img-grad"></div></div>
+            <div class="blog-card-body">
+                <span class="blog-cat">Health</span>
+                <h3>New EU Puppy Nutrition Standards — What Owners Need to Know</h3>
+                <div class="blog-meta">May 29 · 5 min read</div>
+            </div>
+        </a>
+        <a href="blog.html" class="blog-card fade-up">
+            <div class="blog-card-img">🏆<div class="blog-img-grad"></div></div>
+            <div class="blog-card-body">
+                <span class="blog-cat">Events</span>
+                <h3>World Dog Show 2026 Results — Full Breakdown</h3>
+                <div class="blog-meta">May 28 · 4 min read</div>
+            </div>
+        </a>
+    </div>
+    <div style="text-align:center; margin-top: 3rem;">
+        <a href="blog.html" class="btn-primary">Read All Stories →</a>
+    </div>
+</section>
+
+<!-- PRODUCTIVITY CENTER PREVIEW -->
+<section class="productivity fade-up">
+    <span class="section-label">// Gemma Productivity Hub</span>
+    <h2 class="section-title">Your AI Co-Pilot.<br>Your Dog Approved.</h2>
+    <p class="section-sub">An open-weight local model means your plans, emails, and schedules stay on your device — private, fast, and always available.</p>
+    <div class="prod-grid">
+        <div class="prod-visual">
+            <div class="prod-window-bar">
+                <div class="pwd pwd-r"></div>
+                <div class="pwd pwd-y"></div>
+                <div class="pwd pwd-g"></div>
+            </div>
+            <div class="prod-msg ai-msg">
+                <div class="prod-tag">GEMMA_4 // LOCAL</div>
+                Good morning! Luna's vet appointment is tomorrow at 2:30pm. Want me to draft a reminder email and block your calendar around it?
+            </div>
+            <div class="prod-msg user-msg">Yes — and can you clear Wednesday afternoon for a training session?</div>
+            <div class="prod-msg ai-msg">
+                <div class="prod-tag">SCHEDULING</div>
+                Done. Wednesday 2–5pm is blocked as "Luna: Training." I've also drafted a confirmation email to Dr. Patel and set a reminder for tonight at 9pm. 🐾
+            </div>
+            <div class="prod-msg user-msg">Draft an email to my landlord about adding Luna to the lease.</div>
+            <div class="prod-msg ai-msg">
+                <div class="prod-tag">EMAIL DRAFT</div>
+                Draft ready — professional tone, includes breed info and references your rental history. Want to review before sending?
+            </div>
+        </div>
+        <div class="prod-features">
+            <div class="prod-feature">
+                <div class="prod-icon">📅</div>
+                <div>
+                    <h4>Smart Calendar Sync</h4>
+                    <p>Vet, grooming, training — Gemma understands your puppy's schedule as well as yours and optimizes around both.</p>
+                </div>
+            </div>
+            <div class="prod-feature">
+                <div class="prod-icon">✉️</div>
+                <div>
+                    <h4>Email Automation</h4>
+                    <p>Draft rental requests, vet follow-ups, pet deposit negotiations — in seconds, with the right tone every time.</p>
+                </div>
+            </div>
+            <div class="prod-feature">
+                <div class="prod-icon">📋</div>
+                <div>
+                    <h4>Task & Planning Engine</h4>
+                    <p>Weekly plans, shopping lists, vet prep checklists — Gemma learns your routine and proactively suggests.</p>
+                </div>
+            </div>
+            <div class="prod-feature">
+                <div class="prod-icon">🔒</div>
+                <div>
+                    <h4>100% On-Device Privacy</h4>
+                    <p>Powered by the local Gemma 4 model. Your data never leaves your machine unless you choose to share it.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div style="margin-top: 2.5rem; text-align:center;">
+        <a href="productivity.html" class="btn-primary">Explore Productivity Center →</a>
+    </div>
+</section>
+
+<!-- WEARABLES -->
+<section class="wearables fade-up">
+    <span class="section-label">// Ray-Ban × Puppyclaw</span>
+    <h2 class="section-title">Record the Moment.<br>Let Gemma Remember It.</h2>
+    <div class="wear-grid">
+        <div class="wear-visual">
+            <div class="glasses-card">
+                <div class="glasses-header">
+                    <span class="glasses-badge">META WEARABLES</span>
+                    <span class="glasses-badge" style="background: rgba(122,158,126,0.3); color: var(--sage-light);">ANDROID APP</span>
+                </div>
+                <div class="glasses-title">Ray-Ban Smart Glasses<br>Integration</div>
+                <p class="glasses-desc">Capture life from your puppy's perspective. Video streams through your Ray-Ban lens, converts to text, and syncs directly into Gemma's hub.</p>
+                <div class="glasses-flow">
+                    <div class="flow-step">
+                        <div class="flow-step-num">1</div>
+                        Record walk via Ray-Ban lens
+                    </div>
+                    <div class="flow-step" style="padding-left: 8px; color: rgba(212,131,42,0.4);">↓</div>
+                    <div class="flow-step">
+                        <div class="flow-step-num">2</div>
+                        Video-to-text processed on device
+                    </div>
+                    <div class="flow-step" style="padding-left: 8px; color: rgba(212,131,42,0.4);">↓</div>
+                    <div class="flow-step">
+                        <div class="flow-step-num">3</div>
+                        Stored in Gemma memory hub
+                    </div>
+                    <div class="flow-step" style="padding-left: 8px; color: rgba(212,131,42,0.4);">↓</div>
+                    <div class="flow-step">
+                        <div class="flow-step-num">4</div>
+                        Auto-captioned & shared to Media Center
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="wear-features">
+            <div class="wear-feature-item">
+                <h4>🎥 Live Lens Capture</h4>
+                <p>Hands-free video recording of walks, training, and play time — all without pulling out your phone.</p>
+            </div>
+            <div class="wear-feature-item">
+                <h4>📝 Video-to-Text Memory</h4>
+                <p>Gemma transcribes and summarizes what you saw, building a living diary of your life with your dog.</p>
+            </div>
+            <div class="wear-feature-item">
+                <h4>📤 One-Tap to Media Center</h4>
+                <p>Reviewed content flows directly to your Puppyclaw social feed, ready to post or share with family.</p>
+            </div>
+            <div class="wear-feature-item">
+                <h4>🔋 Offline-First Android</h4>
+                <p>The companion Android app runs Gemma locally — no cloud dependency, even mid-walk.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MEDIA CENTER PREVIEW -->
+<section class="media fade-up">
+    <span class="section-label">// Puppy Media Center</span>
+    <h2 class="section-title" style="color:var(--warm-white)">Connect. Share.<br>Discover.</h2>
+    <p class="section-sub" style="color:rgba(253,249,244,0.5)">A social ecosystem built around the dogs in your life — not the algorithm.</p>
+    <div class="media-grid">
+        <div class="media-card">
+            <span class="media-icon">🐾</span>
+            <h3>Pawfeed</h3>
+            <p>Your curated stream of friends, dogs you follow, and trending puppy content from around the globe.</p>
+        </div>
+        <div class="media-card">
+            <span class="media-icon">🎞️</span>
+            <h3>Reels & Clips</h3>
+            <p>Short-form video built for dog content — auto-captioned, breed-tagged, and shareable everywhere.</p>
+        </div>
+        <div class="media-card">
+            <span class="media-icon">👥</span>
+            <h3>Pack Groups</h3>
+            <p>Private and public groups for breeds, locations, interests — find your pack, wherever you are.</p>
+        </div>
+        <div class="media-card">
+            <span class="media-icon">🔔</span>
+            <h3>Smart Notifications</h3>
+            <p>Gemma filters your alerts — you only hear about what actually matters to you and your dog.</p>
+        </div>
+    </div>
+    <div style="text-align:center; margin-top: 3rem;">
+        <a href="media.html" class="btn-primary" style="background: var(--amber);">Explore Media Center →</a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="/" class="logo">
+                <div class="logo-paw">🐾</div>
+                Puppy<span style="color:var(--amber-soft)">claw</span>
+            </a>
+            <p>Built for working dog owners who love their pups as much as their work. Powered by on-device Gemma AI, hosted on Cloudflare, and built on Debian Linux.</p>
+        </div>
+        <div class="footer-col">
+            <h5>Platform</h5>
+            <a href="blog.html">Blog</a>
+            <a href="productivity.html">Productivity Hub</a>
+            <a href="media.html">Media Center</a>
+            <a href="pricing.html">Pricing</a>
+        </div>
+        <div class="footer-col">
+            <h5>Technology</h5>
+            <a href="docs.html">Docs</a>
+            <a href="docs.html#gemma">Gemma 4 Model</a>
+            <a href="docs.html#wearables">Ray-Ban Integration</a>
+            <a href="docs.html#cloudflare">Cloudflare Infra</a>
+        </div>
+        <div class="footer-col">
+            <h5>Company</h5>
+            <a href="#">About</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Contact</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2026 Puppyclaw.com — All rights reserved</span>
+        <span>🐾 Made with love for working dog owners everywhere</span>
+    </div>
+</footer>
+
+<script>
+    // Nav scroll effect
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Intersection Observer for fade-up animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                e.target.classList.add('visible');
+                // Stagger children
+                e.target.querySelectorAll('.tile, .blog-card, .media-card, .prod-feature, .wear-feature-item').forEach((el, i) => {
+                    el.style.transitionDelay = (i * 0.07) + 's';
+                    el.classList.add('visible');
+                });
+            }
+        });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Hero card hover
+    const stack = document.querySelector('.hero-card-stack');
+    if (stack) {
+        document.addEventListener('mousemove', (e) => {
+            const rect = stack.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            const dx = (e.clientX - cx) / 40;
+            const dy = (e.clientY - cy) / 40;
+            stack.style.transform = `perspective(600px) rotateY(${dx}deg) rotateX(${-dy}deg)`;
+        });
+    }
+</script>
+</body>
+</html>
