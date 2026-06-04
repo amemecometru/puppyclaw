@@ -1,0 +1,26 @@
+.dalmation-sprite {
+  width: 64px; 
+  height: 64px;
+  background: url('../assets/sprites/dalmatian-sheet.png') no-repeat;
+  image-rendering: pixelated; /* Keeps it sharp for 2D */
+}
+
+/* Playful pounce animation */
+.puppy-pounce {
+  animation: pounce-cycle 0.5s steps(4) infinite;
+}
+
+@keyframes pounce-cycle {
+  from { background-position: 0px; }
+  to { background-position: -256px; }
+}
+
+/* Wide-eyed agitator movement */
+.scurry-left {
+  animation: scurry 2s linear infinite;
+}
+
+@keyframes scurry {
+  from { right: -50px; }
+  to { right: 350px; }
+}

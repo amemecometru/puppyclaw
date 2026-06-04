@@ -1,0 +1,17 @@
+// puppyclaw-media/config/pretext-library.json
+{
+  "allies": {
+    "chew_bone": "(==)======(==)",
+    "book_stack": "[========]\n [======]\n  [====]",
+    "dog_bed": "(__________/_/)",
+    "water_bowl": "\\~~~~~~~~~/\n \\_______/",
+    "balloon": "(  O  )\n \\   /\n  \\ /\n   |"
+  },
+  "agitators": {
+    "spider": "(/\\_o_o_/\\)",
+    "terminal_bug": "_/\\_(O_O)_/\\_",
+    "moth": "/v_v\\",
+    "centipede": "oo-o-o-o-o\n╚═╚═╚═╚═╚═",
+    "git_crab": "(\\/._.\\/)"
+  }
+}

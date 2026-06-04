@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puppyclaw Docs — Developer & Platform Documentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sand:#f5ede0; --warm-white:#fdf9f4; --ink:#1a1510;
+            --bark:#6b4c2a; --amber:#d4832a; --amber-soft:#e8a85a;
+            --sage:#7a9e7e; --sage-light:#a8c5ac; --cream:#ede0cc;
+            --paw:#3d2b1a; --transition:cubic-bezier(0.22,1,0.36,1);
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior: smooth; }
+        body { background:var(--warm-white); color:var(--ink); font-family:'DM Sans',sans-serif; overflow-x:hidden; }
+        ::-webkit-scrollbar { width:6px; }
+        ::-webkit-scrollbar-thumb { background:var(--amber); border-radius:3px; }
+
+        nav { position:fixed; top:0; width:100%; padding:1.4rem 6%; display:flex; justify-content:space-between; align-items:center; z-index:100; background:rgba(253,249,244,0.95); backdrop-filter:blur(16px); box-shadow:0 1px 0 rgba(107,76,42,0.1); }
+        .logo { font-family:'Fraunces',serif; font-weight:900; font-size:1.5rem; color:var(--ink); text-decoration:none; display:flex; align-items:center; gap:10px; }
+        .logo-paw { width:28px; height:28px; background:var(--amber); border-radius:50% 50% 50% 10%; transform:rotate(-15deg); display:flex; align-items:center; justify-content:center; font-size:14px; }
+        .logo span { color:var(--amber); }
+        .nav-links { display:flex; gap:2.4rem; align-items:center; }
+        .nav-links a { color:var(--ink); text-decoration:none; font-size:0.875rem; opacity:0.65; transition:opacity 0.2s; }
+        .nav-links a:hover,.nav-links a.active { opacity:1; }
+        .nav-cta { background:var(--ink)!important; color:var(--warm-white)!important; padding:0.55rem 1.4rem; border-radius:100px; opacity:1!important; font-weight:500!important; }
+
+        /* DOCS LAYOUT */
+        .docs-container { display:grid; grid-template-columns:260px 1fr; min-height:100vh; padding-top:68px; }
+
+        /* SIDEBAR */
+        .docs-sidebar {
+            position:sticky; top:68px; height:calc(100vh - 68px);
+            overflow-y:auto; padding:2rem 1.5rem;
+            background:var(--sand); border-right:1px solid rgba(107,76,42,0.1);
+        }
+        .sidebar-search {
+            width:100%; padding:0.6rem 1rem; background:white;
+            border:1.5px solid rgba(107,76,42,0.12); border-radius:8px;
+            font-family:'DM Sans',sans-serif; font-size:0.83rem; color:var(--ink);
+            margin-bottom:2rem;
+        }
+        .sidebar-search:focus { outline:none; border-color:var(--amber); }
+        .sidebar-section { margin-bottom:2rem; }
+        .sidebar-section-title { font-family:'DM Mono',monospace; font-size:0.62rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--amber); margin-bottom:0.7rem; display:block; }
+        .sidebar-link {
+            display:block; padding:0.45rem 0.8rem; border-radius:8px;
+            text-decoration:none; font-size:0.82rem; color:var(--ink);
+            opacity:0.6; transition:all 0.2s; margin-bottom:1px;
+        }
+        .sidebar-link:hover,.sidebar-link.active { opacity:1; background:rgba(212,131,42,0.1); color:var(--amber); padding-left:1.2rem; }
+
+        /* CONTENT */
+        .docs-content { padding:3rem 4rem 6rem; max-width:860px; }
+        .doc-version { font-family:'DM Mono',monospace; font-size:0.65rem; background:rgba(122,158,126,0.15); color:var(--sage); padding:4px 10px; border-radius:4px; display:inline-block; margin-bottom:2rem; }
+        .doc-title { font-family:'Fraunces',serif; font-size:2.8rem; font-weight:900; letter-spacing:-1.5px; margin-bottom:0.8rem; }
+        .doc-lead { font-size:1.1rem; opacity:0.55; line-height:1.7; margin-bottom:3rem; max-width:620px; }
+
+        h2.doc-h2 { font-family:'Fraunces',serif; font-size:1.7rem; font-weight:700; letter-spacing:-0.5px; margin:3rem 0 1rem; border-bottom:2px solid rgba(107,76,42,0.08); padding-bottom:0.8rem; }
+        h3.doc-h3 { font-family:'Fraunces',serif; font-size:1.2rem; font-weight:700; margin:2rem 0 0.7rem; }
+        .doc-p { font-size:0.9rem; line-height:1.75; opacity:0.7; margin-bottom:1rem; }
+
+        /* CODE BLOCKS */
+        .code-block {
+            background:var(--ink); border-radius:12px; padding:1.5rem;
+            font-family:'DM Mono',monospace; font-size:0.78rem; line-height:1.7;
+            color:rgba(253,249,244,0.8); margin:1.5rem 0;
+            position:relative; overflow-x:auto;
+        }
+        .code-block .code-lang {
+            position:absolute; top:10px; right:14px;
+            font-size:0.58rem; letter-spacing:0.1em; color:rgba(255,255,255,0.2); text-transform:uppercase;
+        }
+        .code-comment { color:rgba(122,158,126,0.6); }
+        .code-key { color:var(--amber-soft); }
+        .code-val { color:var(--sage-light); }
+        .code-str { color:#d4a8ff; }
+
+        /* CALLOUTS */
+        .callout { border-radius:12px; padding:1.2rem 1.5rem; margin:1.5rem 0; display:flex; gap:1rem; align-items:flex-start; }
+        .callout-info { background:rgba(122,158,126,0.1); border-left:3px solid var(--sage); }
+        .callout-warn { background:rgba(212,131,42,0.1); border-left:3px solid var(--amber); }
+        .callout-tip { background:rgba(61,43,26,0.06); border-left:3px solid rgba(61,43,26,0.3); }
+        .callout-icon { font-size:1.1rem; flex-shrink:0; }
+        .callout-body { font-size:0.83rem; line-height:1.65; opacity:0.8; }
+        .callout-body strong { opacity:1; }
+
+        /* ENDPOINT TABLE */
+        .endpoint-table { width:100%; border-collapse:collapse; margin:1.5rem 0; font-size:0.82rem; }
+        .endpoint-table th { background:var(--sand); padding:0.7rem 1rem; text-align:left; font-family:'DM Mono',monospace; font-size:0.65rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--amber); border-bottom:2px solid rgba(107,76,42,0.1); }
+        .endpoint-table td { padding:0.8rem 1rem; border-bottom:1px solid rgba(107,76,42,0.07); vertical-align:top; }
+        .endpoint-table tr:hover td { background:rgba(212,131,42,0.03); }
+        .method { font-family:'DM Mono',monospace; font-size:0.68rem; padding:2px 8px; border-radius:4px; font-weight:500; }
+        .method-get { background:rgba(122,158,126,0.2); color:var(--sage); }
+        .method-post { background:rgba(212,131,42,0.2); color:var(--amber); }
+        .method-delete { background:rgba(196,81,42,0.15); color:var(--rust); }
+
+        /* BREADCRUMB */
+        .breadcrumb { font-family:'DM Mono',monospace; font-size:0.7rem; color:rgba(107,76,42,0.4); margin-bottom:1.5rem; display:flex; gap:0.5rem; align-items:center; }
+        .breadcrumb a { color:var(--amber); text-decoration:none; }
+
+        /* NAV FOOTER */
+        .doc-nav-footer { display:flex; justify-content:space-between; margin-top:4rem; padding-top:2rem; border-top:1px solid rgba(107,76,42,0.1); }
+        .doc-nav-btn { text-decoration:none; color:var(--ink); font-size:0.85rem; padding:0.8rem 1.2rem; border-radius:10px; border:1px solid rgba(107,76,42,0.12); transition:all 0.2s; }
+        .doc-nav-btn:hover { border-color:var(--amber); color:var(--amber); }
+        .doc-nav-btn small { display:block; font-family:'DM Mono',monospace; font-size:0.6rem; color:rgba(107,76,42,0.4); margin-bottom:3px; }
+
+        @media (max-width:900px) {
+            .docs-container { grid-template-columns:1fr; }
+            .docs-sidebar { position:static; height:auto; }
+            .docs-content { padding:2rem; }
+        }
+        @media (max-width:600px) { .nav-links { display:none; } }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="index.html" class="logo"><div class="logo-paw">🐾</div>Puppy<span>claw</span></a>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="blog.html">Blog</a>
+        <a href="productivity.html">Productivity</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="docs.html" class="active">Docs</a>
+        <a href="pricing.html" class="nav-cta">Get Started →</a>
+    </div>
+</nav>
+
+<div class="docs-container">
+    <aside class="docs-sidebar">
+        <input class="sidebar-search" placeholder="Search docs..." type="text">
+        <div class="sidebar-section">
+            <span class="sidebar-section-title">Getting Started</span>
+            <a href="#intro" class="sidebar-link active">Introduction</a>
+            <a href="#quickstart" class="sidebar-link">Quickstart Guide</a>
+            <a href="#architecture" class="sidebar-link">Platform Architecture</a>
+            <a href="#auth" class="sidebar-link">Authentication</a>
+        </div>
+        <div class="sidebar-section">
+            <span class="sidebar-section-title" id="gemma">Gemma AI Hub</span>
+            <a href="#gemma-setup" class="sidebar-link">Local Model Setup</a>
+            <a href="#gemma-api" class="sidebar-link">Gemma API Reference</a>
+            <a href="#gemma-config" class="sidebar-link">Configuration</a>
+            <a href="#litellm" class="sidebar-link">LiteLLM Integration</a>
+        </div>
+        <div class="sidebar-section">
+            <span class="sidebar-section-title" id="cloudflare">Cloudflare</span>
+            <a href="#cf-dns" class="sidebar-link">DNS Setup</a>
+            <a href="#cf-workers" class="sidebar-link">Workers Deployment</a>
+            <a href="#cf-r2" class="sidebar-link">R2 Storage</a>
+            <a href="#cf-tunnel" class="sidebar-link">Zero Trust Tunnel</a>
+        </div>
+        <div class="sidebar-section">
+            <span class="sidebar-section-title" id="wearables">Wearables SDK</span>
+            <a href="#rayban" class="sidebar-link">Ray-Ban Integration</a>
+            <a href="#v2t" class="sidebar-link">Video-to-Text Pipeline</a>
+            <a href="#android" class="sidebar-link">Android App Setup</a>
+        </div>
+        <div class="sidebar-section">
+            <span class="sidebar-section-title">API Reference</span>
+            <a href="#api-endpoints" class="sidebar-link">REST Endpoints</a>
+            <a href="#api-webhooks" class="sidebar-link">Webhooks</a>
+            <a href="#api-errors" class="sidebar-link">Error Codes</a>
+        </div>
+    </aside>
+
+    <main class="docs-content">
+        <div class="breadcrumb">
+            <a href="docs.html">Docs</a> / Introduction
+        </div>
+
+        <span class="doc-version">DOC_VERSION: 1.0.0-beta</span>
+        <h1 class="doc-title" id="intro">Puppyclaw Platform Documentation</h1>
+        <p class="doc-lead">Everything you need to deploy, configure, and extend the Puppyclaw platform — from local Gemma model setup to Cloudflare infrastructure and Ray-Ban wearable integration.</p>
+
+        <div class="callout callout-info">
+            <span class="callout-icon">ℹ️</span>
+            <div class="callout-body"><strong>Production-Ready Stack:</strong> Puppyclaw runs on Debian Linux / ChromeOS 2024, with Gemma 4 via LiteLLM, Cloudflare DNS/Workers/R2, and an Android wearable app. All components are designed for enterprise deployment.</div>
+        </div>
+
+        <!-- QUICKSTART -->
+        <h2 class="doc-h2" id="quickstart">Quickstart</h2>
+        <p class="doc-p">Clone the repository and follow these steps on your Debian/ChromeOS environment to get the full Puppyclaw stack running locally.</p>
+
+        <div class="code-block">
+            <span class="code-lang">bash</span>
+<span class="code-comment"># Clone the Puppyclaw repository</span>
+git clone https://github.com/puppyclaw/puppyclaw-platform
+<span class="code-key">cd</span> puppyclaw-platform
+
+<span class="code-comment"># Install system dependencies (Debian/ChromeOS)</span>
+sudo apt update && sudo apt install -y python3-pip nodejs npm
+pip3 install litellm puppyclaw-sdk --break-system-packages
+
+<span class="code-comment"># Copy your local Gemma model path into config</span>
+cp .env.example .env
+<span class="code-comment"># Edit .env: set GEMMA_MODEL_PATH to your local gemma4-e2b-4bit file</span>
+
+<span class="code-comment"># Start the full stack</span>
+npm run dev
+        </div>
+
+        <p class="doc-p">The development server starts at <code style="font-family:'DM Mono',monospace; background:var(--sand); padding:2px 6px; border-radius:4px; font-size:0.8rem;">localhost:3000</code>. The Gemma API proxy runs on port <code style="font-family:'DM Mono',monospace; background:var(--sand); padding:2px 6px; border-radius:4px; font-size:0.8rem;">8080</code>.</p>
+
+        <!-- ARCHITECTURE -->
+        <h2 class="doc-h2" id="architecture">Platform Architecture</h2>
+        <p class="doc-p">Puppyclaw uses a layered architecture that keeps AI inference local while using Cloudflare as the global edge layer for media delivery, authentication, and API routing.</p>
+
+        <div class="code-block">
+            <span class="code-lang">text</span>
+┌─────────────────────────────────────────────┐
+│              puppyclaw.com                  │
+│          (Cloudflare DNS + CDN)             │
+├───────────────┬─────────────────────────────┤
+│  Cloudflare   │  Workers (API routing)      │
+│  Edge Layer   │  R2 (media storage)         │
+│               │  Zero Trust (auth tunnel)   │
+├───────────────┴─────────────────────────────┤
+│           Local Debian / ChromeOS           │
+│  ┌──────────────────┐  ┌─────────────────┐  │
+│  │  Gemma 4 via     │  │   Puppyclaw     │  │
+│  │  LiteLLM :8080   │  │   Server :3000  │  │
+│  └──────────────────┘  └─────────────────┘  │
+├─────────────────────────────────────────────┤
+│         Android App + Ray-Ban SDK           │
+└─────────────────────────────────────────────┘
+        </div>
+
+        <!-- GEMMA SETUP -->
+        <h2 class="doc-h2" id="gemma-setup">Gemma 4 Local Model Setup</h2>
+        <p class="doc-p">Puppyclaw uses the <code style="font-family:'DM Mono',monospace; background:var(--sand); padding:2px 6px; border-radius:4px; font-size:0.8rem;">gemma4-e2b-4bit-edge</code> model via LiteLLM. The model must be downloaded to your local filesystem before starting the server.</p>
+
+        <div class="code-block">
+            <span class="code-lang">python</span>
+<span class="code-comment"># puppyclaw/gemma_config.py</span>
+<span class="code-key">from</span> litellm <span class="code-key">import</span> completion
+
+<span class="code-comment"># Point LiteLLM to your local model file</span>
+model_config = {
+    <span class="code-str">"model"</span>: <span class="code-str">"ollama/gemma4-e2b-4bit"</span>,
+    <span class="code-str">"api_base"</span>: <span class="code-str">"http://localhost:11434"</span>,
+    <span class="code-str">"temperature"</span>: <span class="code-val">0.7</span>,
+    <span class="code-str">"max_tokens"</span>: <span class="code-val">2048</span>,
+    <span class="code-str">"system_prompt"</span>: <span class="code-str">"You are Gemma, Puppyclaw's AI assistant for dog owners..."</span>
+}
+
+<span class="code-key">def</span> <span class="code-val">ask_gemma</span>(message: str, dog_profile: dict) -> str:
+    context = f<span class="code-str">"Dog: {dog_profile['name']}, {dog_profile['breed']}, {dog_profile['age']}mo"</span>
+    response = completion(
+        **model_config,
+        messages=[
+            {<span class="code-str">"role"</span>: <span class="code-str">"system"</span>, <span class="code-str">"content"</span>: context},
+            {<span class="code-str">"role"</span>: <span class="code-str">"user"</span>, <span class="code-str">"content"</span>: message}
+        ]
+    )
+    <span class="code-key">return</span> response.choices[<span class="code-val">0</span>].message.content
+        </div>
+
+        <!-- CLOUDFLARE -->
+        <h2 class="doc-h2" id="cf-dns">Cloudflare DNS Configuration</h2>
+        <p class="doc-p">Add the following DNS records to your Cloudflare zone for puppyclaw.com:</p>
+
+        <table class="endpoint-table">
+            <thead>
+                <tr><th>Type</th><th>Name</th><th>Content</th><th>Proxy</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><span class="method method-get">A</span></td><td>@</td><td>Your server IP</td><td>✓ Proxied</td></tr>
+                <tr><td><span class="method method-get">CNAME</span></td><td>www</td><td>puppyclaw.com</td><td>✓ Proxied</td></tr>
+                <tr><td><span class="method method-get">CNAME</span></td><td>api</td><td>puppyclaw.com</td><td>✓ Proxied</td></tr>
+                <tr><td><span class="method method-get">CNAME</span></td><td>media</td><td>r2-bucket.puppyclaw.com</td><td>✓ Proxied</td></tr>
+            </tbody>
+        </table>
+
+        <div class="callout callout-warn">
+            <span class="callout-icon">⚠️</span>
+            <div class="callout-body"><strong>Zero Trust Tunnel:</strong> For local Gemma inference to be accessible via the Cloudflare edge, configure a Cloudflare Tunnel pointed at <code style="font-family:'DM Mono',monospace; font-size:0.8em;">localhost:8080</code>. Never expose the Gemma port directly to the public internet.</div>
+        </div>
+
+        <!-- RAY-BAN -->
+        <h2 class="doc-h2" id="rayban">Ray-Ban Wearables Integration</h2>
+        <p class="doc-p">The Puppyclaw Android app connects to Meta's Ray-Ban Smart Glasses via the Meta View SDK. Video captured through the lens is processed on-device using a lightweight video-to-text pipeline before being stored in Gemma's memory hub.</p>
+
+        <div class="code-block">
+            <span class="code-lang">kotlin</span>
+<span class="code-comment">// PuppyclawWearableService.kt</span>
+<span class="code-key">class</span> <span class="code-val">PuppyclawWearableService</span> : MetaViewService() {
+
+    <span class="code-key">override fun</span> <span class="code-val">onVideoFrame</span>(frame: VideoFrame) {
+        <span class="code-comment">// Send frame to local V2T processor</span>
+        val transcript = VideoToTextProcessor.process(frame)
+
+        <span class="code-comment">// Store in Gemma memory hub</span>
+        GemmaMemoryHub.store(
+            type = <span class="code-str">"wearable_capture"</span>,
+            content = transcript,
+            timestamp = frame.timestamp,
+            tags = listOf(<span class="code-str">"walk"</span>, <span class="code-str">"outdoor"</span>)
+        )
+
+        <span class="code-comment">// Optionally push to Media Center</span>
+        <span class="code-key">if</span> (userPrefs.autoShareEnabled) {
+            MediaCenter.uploadCapture(transcript, frame.thumbnail)
+        }
+    }
+}
+        </div>
+
+        <!-- API ENDPOINTS -->
+        <h2 class="doc-h2" id="api-endpoints">REST API Reference</h2>
+        <p class="doc-p">All API endpoints are available at <code style="font-family:'DM Mono',monospace; background:var(--sand); padding:2px 6px; border-radius:4px; font-size:0.8rem;">https://api.puppyclaw.com/v1</code> and routed through Cloudflare Workers.</p>
+
+        <table class="endpoint-table">
+            <thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead>
+            <tbody>
+                <tr><td><span class="method method-post">POST</span></td><td>/gemma/chat</td><td>Send message to local Gemma model</td></tr>
+                <tr><td><span class="method method-get">GET</span></td><td>/gemma/history</td><td>Retrieve conversation history</td></tr>
+                <tr><td><span class="method method-post">POST</span></td><td>/calendar/event</td><td>Create calendar event</td></tr>
+                <tr><td><span class="method method-get">GET</span></td><td>/calendar/events</td><td>List calendar events</td></tr>
+                <tr><td><span class="method method-post">POST</span></td><td>/email/draft</td><td>Generate email draft via Gemma</td></tr>
+                <tr><td><span class="method method-post">POST</span></td><td>/wearable/capture</td><td>Upload Ray-Ban video capture</td></tr>
+                <tr><td><span class="method method-get">GET</span></td><td>/dog-profile/:id</td><td>Retrieve dog profile</td></tr>
+                <tr><td><span class="method method-post">POST</span></td><td>/media/upload</td><td>Upload media to R2 via Cloudflare</td></tr>
+                <tr><td><span class="method method-delete">DELETE</span></td><td>/gemma/history/:id</td><td>Delete conversation record</td></tr>
+            </tbody>
+        </table>
+
+        <div class="callout callout-tip">
+            <span class="callout-icon">💡</span>
+            <div class="callout-body">All API requests require a Bearer token from your Puppyclaw account settings. Cloudflare Workers validate the token at the edge before proxying to your local server — the token never reaches the Gemma model directly.</div>
+        </div>
+
+        <div class="doc-nav-footer">
+            <a href="#intro" class="doc-nav-btn">
+                <small>← Previous</small>
+                Welcome
+            </a>
+            <a href="#gemma-setup" class="doc-nav-btn" style="text-align:right">
+                <small>Next →</small>
+                Gemma Setup Guide
+            </a>
+        </div>
+    </main>
+</div>
+
+<script>
+    // Highlight active sidebar link on scroll
+    const sections = document.querySelectorAll('[id]');
+    const sidebarLinks = document.querySelectorAll('.sidebar-link');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                sidebarLinks.forEach(link => {
+                    link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+                });
+            }
+        });
+    }, { threshold: 0.5, rootMargin: '-60px 0px -60% 0px' });
+    sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

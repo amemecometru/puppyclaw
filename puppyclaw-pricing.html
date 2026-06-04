@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puppyclaw Blog | Global Puppy News & Trends</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sand: #f5ede0; --warm-white: #fdf9f4; --ink: #1a1510;
+            --bark: #6b4c2a; --amber: #d4832a; --amber-soft: #e8a85a;
+            --sage: #7a9e7e; --sage-light: #a8c5ac; --cream: #ede0cc;
+            --rust: #c4512a; --paw: #3d2b1a;
+            --transition: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { background: var(--warm-white); color: var(--ink); font-family: 'DM Sans', sans-serif; overflow-x: hidden; line-height: 1.65; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--sand); }
+        ::-webkit-scrollbar-thumb { background: var(--amber); border-radius: 3px; }
+
+        /* NAV */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 1.4rem 6%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 100; background: rgba(253,249,244,0.92); backdrop-filter: blur(16px);
+            box-shadow: 0 1px 0 rgba(107,76,42,0.1);
+        }
+        .logo { font-family:'Fraunces',serif; font-weight:900; font-size:1.5rem; color:var(--ink); text-decoration:none; display:flex; align-items:center; gap:10px; }
+        .logo-paw { width:28px; height:28px; background:var(--amber); border-radius:50% 50% 50% 10%; transform:rotate(-15deg); display:flex; align-items:center; justify-content:center; font-size:14px; }
+        .logo span { color: var(--amber); }
+        .nav-links { display:flex; gap:2.4rem; align-items:center; }
+        .nav-links a { color:var(--ink); text-decoration:none; font-size:0.875rem; opacity:0.65; transition:opacity 0.2s; }
+        .nav-links a:hover, .nav-links a.active { opacity:1; }
+        .nav-cta { background:var(--ink)!important; color:var(--warm-white)!important; padding:0.55rem 1.4rem; border-radius:100px; opacity:1!important; font-weight:500!important; }
+
+        /* BLOG HERO */
+        .blog-hero {
+            padding: 9rem 6% 5rem;
+            background: var(--sand);
+            border-bottom: 1px solid rgba(107,76,42,0.1);
+        }
+        .blog-hero-inner { max-width: 860px; }
+        .section-label { font-family:'DM Mono',monospace; font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--amber); margin-bottom:1rem; display:block; }
+        .page-title { font-family:'Fraunces',serif; font-size:clamp(2.5rem,5vw,4.5rem); font-weight:900; letter-spacing:-2px; line-height:1.05; margin-bottom:1.2rem; }
+        .page-sub { font-size:1.05rem; opacity:0.55; max-width:500px; }
+
+        /* FILTERS */
+        .blog-filters {
+            padding: 1.5rem 6%;
+            background: var(--warm-white);
+            border-bottom: 1px solid rgba(107,76,42,0.08);
+            display: flex;
+            gap: 0.7rem;
+            flex-wrap: wrap;
+            position: sticky; top: 68px; z-index: 50;
+        }
+        .filter-btn {
+            padding: 0.4rem 1rem;
+            border-radius: 100px;
+            border: 1.5px solid rgba(107,76,42,0.15);
+            background: transparent;
+            color: var(--ink);
+            font-size: 0.8rem;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            transition: all 0.2s;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--ink); color: var(--warm-white); border-color: var(--ink);
+        }
+
+        /* FEATURED POST */
+        .blog-main { padding: 4rem 6%; }
+        .featured-post {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            background: var(--sand);
+            border-radius: 24px;
+            overflow: hidden;
+            margin-bottom: 4rem;
+            text-decoration: none;
+            color: var(--ink);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .featured-post:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(107,76,42,0.1); }
+        .featured-img {
+            aspect-ratio: 4/3;
+            background: var(--cream);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 7rem;
+            position: relative;
+        }
+        .featured-img-grad { position:absolute; inset:0; background:linear-gradient(135deg, rgba(212,131,42,0.15), rgba(122,158,126,0.1)); }
+        .featured-content { padding: 2.5rem 2.5rem 2.5rem 0; }
+        .post-cat { font-family:'DM Mono',monospace; font-size:0.65rem; letter-spacing:0.1em; color:var(--amber); text-transform:uppercase; margin-bottom:0.7rem; display:block; }
+        .featured-content h2 { font-family:'Fraunces',serif; font-size:2rem; font-weight:900; line-height:1.15; letter-spacing:-0.5px; margin-bottom:1rem; }
+        .featured-content p { font-size:0.9rem; opacity:0.6; margin-bottom:1.5rem; line-height:1.7; }
+        .post-meta { font-family:'DM Mono',monospace; font-size:0.7rem; opacity:0.4; display:flex; gap:1.2rem; }
+        .read-more { display:inline-flex; align-items:center; gap:6px; color:var(--amber); font-weight:500; font-size:0.85rem; margin-top:1.2rem; text-decoration:none; }
+
+        /* POST GRID */
+        .posts-section-label {
+            font-family:'Fraunces',serif; font-size:1.4rem; font-weight:700;
+            margin-bottom:2rem; display:flex; align-items:center; gap:1rem;
+        }
+        .posts-section-label::after { content:''; flex:1; height:1px; background:rgba(107,76,42,0.1); }
+
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8rem;
+            margin-bottom: 5rem;
+        }
+        .post-card {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(107,76,42,0.08);
+            background: white;
+            text-decoration: none; color: var(--ink);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: block;
+        }
+        .post-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(107,76,42,0.1); }
+        .post-img {
+            aspect-ratio: 16/9;
+            background: var(--cream);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 3rem; position: relative;
+        }
+        .post-img-grad { position:absolute; inset:0; background:linear-gradient(135deg, rgba(212,131,42,0.12), rgba(122,158,126,0.08)); }
+        .post-body { padding: 1.4rem; }
+        .post-body h3 { font-family:'Fraunces',serif; font-size:1.05rem; font-weight:700; line-height:1.3; margin-bottom:0.5rem; }
+        .post-body p { font-size:0.8rem; opacity:0.55; margin-bottom:1rem; }
+        .post-footer { font-family:'DM Mono',monospace; font-size:0.65rem; opacity:0.4; display:flex; justify-content:space-between; }
+
+        /* TRENDING SIDEBAR */
+        .blog-layout { display: grid; grid-template-columns: 1fr 300px; gap: 4rem; margin-bottom: 4rem; }
+        .trending-sidebar h3 { font-family:'Fraunces',serif; font-size:1.2rem; font-weight:700; margin-bottom:1.5rem; }
+        .trending-item {
+            display: flex; gap: 1rem; align-items: flex-start;
+            padding: 1rem 0; border-bottom: 1px solid rgba(107,76,42,0.08);
+            text-decoration: none; color: var(--ink); transition: opacity 0.2s;
+        }
+        .trending-item:hover { opacity: 0.7; }
+        .trending-num { font-family:'DM Mono',monospace; font-size:1.4rem; font-weight:500; color: rgba(107,76,42,0.15); min-width:2rem; line-height:1; }
+        .trending-item h4 { font-family:'Fraunces',serif; font-size:0.9rem; font-weight:700; margin-bottom:0.3rem; }
+        .trending-item span { font-size:0.75rem; opacity:0.4; font-family:'DM Mono',monospace; }
+
+        /* NEWSLETTER */
+        .newsletter {
+            background: var(--ink); color: var(--warm-white);
+            padding: 4rem 6%; text-align: center;
+        }
+        .newsletter h2 { font-family:'Fraunces',serif; font-size:2.5rem; font-weight:900; letter-spacing:-1px; margin-bottom:0.8rem; }
+        .newsletter p { opacity:0.5; margin-bottom:2rem; }
+        .email-form { display:flex; gap:0.8rem; max-width:440px; margin:0 auto; }
+        .email-input {
+            flex:1; padding:0.85rem 1.2rem; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12);
+            border-radius:100px; color:var(--warm-white); font-family:'DM Sans',sans-serif; font-size:0.9rem;
+        }
+        .email-input::placeholder { opacity:0.4; }
+        .email-input:focus { outline:none; border-color:var(--amber); }
+        .email-btn { padding:0.85rem 1.8rem; background:var(--amber); color:white; border:none; border-radius:100px; cursor:pointer; font-weight:500; font-family:'DM Sans',sans-serif; transition:background 0.2s; }
+        .email-btn:hover { background: var(--amber-soft); }
+
+        /* FOOTER */
+        footer { background:var(--paw); color:var(--warm-white); padding:3rem 6%; }
+        .footer-bottom { display:flex; justify-content:space-between; font-family:'DM Mono',monospace; font-size:0.7rem; color:rgba(253,249,244,0.25); }
+
+        @media (max-width: 1024px) {
+            .featured-post { grid-template-columns: 1fr; }
+            .featured-content { padding: 2rem; }
+            .blog-layout { grid-template-columns: 1fr; }
+            .posts-grid { grid-template-columns: repeat(2,1fr); }
+        }
+        @media (max-width: 600px) {
+            .posts-grid { grid-template-columns: 1fr; }
+            .nav-links { display:none; }
+            .email-form { flex-direction:column; }
+        }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="index.html" class="logo"><div class="logo-paw">🐾</div>Puppy<span>claw</span></a>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="blog.html" class="active">Blog</a>
+        <a href="productivity.html">Productivity</a>
+        <a href="media.html">Media</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="pricing.html" class="nav-cta">Get Started →</a>
+    </div>
+</nav>
+
+<div class="blog-hero">
+    <div class="blog-hero-inner">
+        <span class="section-label">// Global Puppy News & Stories</span>
+        <h1 class="page-title">The World's<br><em style="font-style:italic; color:var(--amber)">Best Dog Blog.</em></h1>
+        <p class="page-sub">Breed trends, health science, viral moments, and deep-dives into puppy culture from every continent.</p>
+    </div>
+</div>
+
+<div class="blog-filters">
+    <button class="filter-btn active" onclick="filterPosts('all', this)">All Stories</button>
+    <button class="filter-btn" onclick="filterPosts('health', this)">Health & Nutrition</button>
+    <button class="filter-btn" onclick="filterPosts('training', this)">Training</button>
+    <button class="filter-btn" onclick="filterPosts('breeds', this)">Breeds</button>
+    <button class="filter-btn" onclick="filterPosts('news', this)">Global News</button>
+    <button class="filter-btn" onclick="filterPosts('lifestyle', this)">Lifestyle</button>
+    <button class="filter-btn" onclick="filterPosts('tech', this)">Pet Tech</button>
+</div>
+
+<div class="blog-main">
+    <!-- FEATURED -->
+    <a href="#" class="featured-post">
+        <div class="featured-img">🐕<div class="featured-img-grad"></div></div>
+        <div class="featured-content">
+            <span class="post-cat">🌍 Feature · Worldwide</span>
+            <h2>The Rise of Micro-Breed Culture: How Small Dogs Are Taking Over Global Cities</h2>
+            <p>From Tokyo's Shibuya district to Brooklyn's Carroll Gardens, urban dog ownership has shifted dramatically since 2023. We analyzed adoption data from 30 cities to understand why...</p>
+            <div class="post-meta">
+                <span>Jun 01, 2026</span>
+                <span>8 min read</span>
+                <span>🔥 3.2K shares</span>
+            </div>
+            <span class="read-more">Read Full Story →</span>
+        </div>
+    </a>
+
+    <div class="blog-layout">
+        <div>
+            <div class="posts-section-label">Latest Stories</div>
+            <div class="posts-grid" id="posts-grid">
+                <!-- Cards generated by JS -->
+            </div>
+        </div>
+        <aside class="trending-sidebar">
+            <h3>🔥 Trending Now</h3>
+            <a href="#" class="trending-item">
+                <div class="trending-num">01</div>
+                <div><h4>World Dog Show 2026 Full Results</h4><span>May 28 · 9.1K reads</span></div>
+            </a>
+            <a href="#" class="trending-item">
+                <div class="trending-num">02</div>
+                <div><h4>EU Bans Puppy Mills — What It Means</h4><span>May 25 · 7.4K reads</span></div>
+            </a>
+            <a href="#" class="trending-item">
+                <div class="trending-num">03</div>
+                <div><h4>The Doodle Debate: Are They Still Popular?</h4><span>May 22 · 5.9K reads</span></div>
+            </a>
+            <a href="#" class="trending-item">
+                <div class="trending-num">04</div>
+                <div><h4>New Study: Dogs Can Detect Anxiety</h4><span>May 20 · 5.1K reads</span></div>
+            </a>
+            <a href="#" class="trending-item">
+                <div class="trending-num">05</div>
+                <div><h4>Japan's Dog Café Boom of 2026</h4><span>May 18 · 4.7K reads</span></div>
+            </a>
+        </aside>
+    </div>
+</div>
+
+<div class="newsletter">
+    <h2>The Weekly Paw.</h2>
+    <p>Global puppy news, training tips, and breed spotlights — every Friday morning.</p>
+    <div class="email-form">
+        <input type="email" class="email-input" placeholder="your@email.com">
+        <button class="email-btn">Subscribe 🐾</button>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-bottom">
+        <span>© 2026 Puppyclaw.com</span>
+        <span>🐾 Built for dog lovers, by dog lovers</span>
+    </div>
+</footer>
+
+<script>
+    const posts = [
+        { cat: 'Health', icon: '💊', title: 'New EU Puppy Nutrition Standards — What Owners Must Know', date: 'May 29', time: '5 min', tag: 'health' },
+        { cat: 'Events', icon: '🏆', title: 'World Dog Show 2026 — Full Breed Results Breakdown', date: 'May 28', time: '4 min', tag: 'news' },
+        { cat: 'Training', icon: '🎓', title: '7 Tricks You Can Teach Any Puppy Under 12 Weeks', date: 'May 27', time: '6 min', tag: 'training' },
+        { cat: 'Breeds', icon: '🐩', title: 'French Bulldog vs Boston Terrier: The Ultimate City Dog Showdown', date: 'May 26', time: '7 min', tag: 'breeds' },
+        { cat: 'Pet Tech', icon: '📱', title: 'The Best Smart Collars of 2026, Ranked and Reviewed', date: 'May 25', time: '9 min', tag: 'tech' },
+        { cat: 'Lifestyle', icon: '☕', title: 'Dog-Friendly Cafés: The 50 Best in the World Right Now', date: 'May 24', time: '5 min', tag: 'lifestyle' },
+        { cat: 'Health', icon: '🧬', title: 'Science Brief: New Research on Puppy Gut Microbiome', date: 'May 23', time: '8 min', tag: 'health' },
+        { cat: 'Breeds', icon: '🐕', title: 'Corgi World Domination: The Viral Breed That Won 2026', date: 'May 22', time: '4 min', tag: 'breeds' },
+        { cat: 'Global News', icon: '🌍', title: 'How Seoul Became the World\'s Most Dog-Friendly City', date: 'May 21', time: '6 min', tag: 'news' },
+    ];
+
+    let currentFilter = 'all';
+
+    function renderPosts(filter) {
+        const grid = document.getElementById('posts-grid');
+        const filtered = filter === 'all' ? posts : posts.filter(p => p.tag === filter);
+        grid.innerHTML = filtered.map(p => `
+            <a href="#" class="post-card">
+                <div class="post-img">${p.icon}<div class="post-img-grad"></div></div>
+                <div class="post-body">
+                    <span class="post-cat">${p.cat}</span>
+                    <h3>${p.title}</h3>
+                    <div class="post-footer"><span>${p.date}, 2026</span><span>${p.time} read</span></div>
+                </div>
+            </a>
+        `).join('');
+    }
+
+    function filterPosts(filter, btn) {
+        currentFilter = filter;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderPosts(filter);
+    }
+
+    renderPosts('all');
+</script>
+</body>
+</html>
